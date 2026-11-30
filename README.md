@@ -1,7 +1,20 @@
 # Macron = Markdown + Neuron
 
-Generate a markdown knowledge base of English words from the WordsAPI,
-link them together, and visualize the result as an interactive graph.
+Topics: `python`, `data-pipeline`, `knowledge-graph`, `wordsapi`, `markdown`, `visualization`
+
+Generate a markdown knowledge base of English words from the
+[WordsAPI](https://www.wordsapi.com/), link them together, and visualize the
+result as an interactive graph published to GitHub Pages from `docs/`.
+
+## Table of Contents
+
+- [Pipeline](#pipeline)
+- [Usage](#usage)
+- [Frequency metrics](#frequency-metrics)
+- [Output format](#output-format)
+- [Deploy](#deploy)
+- [Notes](#notes)
+- [Contributing](#contributing)
 
 ## Pipeline
 
@@ -113,3 +126,11 @@ Rows with empty values are words the API has no frequency data for;
   is ~212k requests, so check your plan's rate limits.
 - `libs/log.py` provides the shared timestamped/colored logging used by
   all scripts.
+
+## Contributing
+
+Pipeline stages live in `pipeline/` as numbered scripts (`01`–`07`); every
+stage must stay resumable (skip existing outputs). Utilities live in
+`scripts/`, shared logging in `libs/log.py`, and the Makefile is the source of
+truth for orchestration. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and
+[`AGENTS.md`](AGENTS.md) for conventions and gotchas.
