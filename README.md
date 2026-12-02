@@ -1,5 +1,7 @@
 # Macron = Markdown + Neuron
 
+[![CI](https://github.com/hieudoanm/macron/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/macron/actions/workflows/ci.yaml)
+
 Topics: `python`, `data-pipeline`, `knowledge-graph`, `wordsapi`, `markdown`, `visualization`
 
 Generate a markdown knowledge base of English words from the
