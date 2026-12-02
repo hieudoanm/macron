@@ -14,6 +14,7 @@ Run directly:
 
 import argparse
 import csv
+import http.client
 import importlib.util
 import json
 import sqlite3
@@ -54,7 +55,7 @@ def fetch_one(word: str) -> tuple:
     """Return (word, zipf, per_million, diversity); NULLs when unavailable."""
     try:
         payload = fetch_frequency(word)
-    except Exception as exc:
+    except (OSError, ValueError, http.client.HTTPException) as exc:
         log.warning("failed to fetch frequency for %r: %s", word, exc)
         return (word, None, None, None)
     freq = payload.get("frequency") or {}

@@ -5,11 +5,18 @@ Run directly:
     python3 scripts/serve.py [port]
 """
 
+import http.client
 import socket
 import sys
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "libs"))
+
+from log import get_logger
+
+log = get_logger(__name__)
 
 ROOT = Path(__file__).parent.parent
 DOCS = ROOT / "docs"
@@ -36,7 +43,8 @@ def external_ip() -> str:
             req = urllib.request.Request(url, headers={"User-Agent": "curl/8"})
             with urllib.request.urlopen(req, timeout=3) as r:
                 return r.read().decode().strip()
-        except Exception:
+        except (OSError, ValueError, http.client.HTTPException) as exc:
+            log.debug("external IP lookup via %s failed: %s", url, exc)
             continue
     return "unavailable (offline or blocked)"
 

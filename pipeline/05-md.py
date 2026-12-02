@@ -11,6 +11,7 @@ Run directly:
 """
 
 import argparse
+import http.client
 import importlib.util
 import re
 import sys
@@ -148,7 +149,7 @@ def process_word(word: str) -> str:
         return "exists"
     try:
         payload = fetch_word(word)
-    except Exception as exc:
+    except (OSError, ValueError, http.client.HTTPException) as exc:
         log.warning("failed to fetch %r: %s", word, exc)
         return "error"
     if not payload.get("results"):

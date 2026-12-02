@@ -12,6 +12,7 @@ Run directly:
 
 import argparse
 import csv
+import http.client
 import importlib.util
 import json
 import sys
@@ -54,7 +55,7 @@ def check_word(word: str) -> str:
     """Return "results" if the API has dictionary data, else "no_data"/"error"."""
     try:
         payload = fetch_word(word)
-    except Exception as exc:
+    except (OSError, ValueError, http.client.HTTPException) as exc:
         log.warning("failed to fetch %r: %s", word, exc)
         return "error"
     return "results" if payload.get("results") else "no_data"
@@ -74,7 +75,7 @@ def main() -> None:
         words = words[: args.limit]
 
     log.info(
-        "scanning up to %d words for %d with results from %s " "with %d workers",
+        "scanning up to %d words for %d with results from %s with %d workers",
         len(words),
         args.target,
         CSV_FILE.name,
