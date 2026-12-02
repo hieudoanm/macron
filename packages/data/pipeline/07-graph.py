@@ -2,12 +2,12 @@
 
 Scans markdown/eng/*.md for [word](word.md) links and writes:
 
-    docs/graph.json      {"nodes": [{"id", "file"}], "links": [{"source", "target", "weight"}]}
-    docs/graph.min.json  minified: {"nodes": [[id, file], ...], "links": [[src, dst, weight], ...]}
+    ../landing/public/graph.json      {"nodes": [{"id", "file"}], "links": [{"source", "target", "weight"}]}
+    ../landing/public/graph.min.json  minified: {"nodes": [[id, file], ...], "links": [[src, dst, weight], ...]}
 
 Run directly:
 
-    python3 scripts/graph.py
+    python3 pipeline/07-graph.py
 """
 
 import json
@@ -24,7 +24,7 @@ log = get_logger(__name__)
 
 ROOT = Path(__file__).parent.parent
 MD_DIR = ROOT / "markdown" / "eng"
-OUT_DIR = ROOT / "docs"
+OUT_DIR = ROOT.parent / "landing" / "public"
 OUT_FILE = OUT_DIR / "graph.json"
 MIN_FILE = OUT_DIR / "graph.min.json"
 

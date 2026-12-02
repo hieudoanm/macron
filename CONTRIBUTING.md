@@ -6,17 +6,17 @@ the dev workflow, conventions, and how to add new pipeline stages.
 ## Setup
 
 ```bash
-uv venv && uv pip install -e .   # or: uv sync
-# .venv is auto-detected by the Makefile (PYTHON := .venv/bin/python)
+cd packages/data && uv sync   # creates .venv from pyproject.toml
+# .venv is auto-detected by packages/data/Makefile (PYTHON := .venv/bin/python)
 ```
 
 Pipeline scripts are stdlib-only and also run with plain `python3`.
-Only `scripts/stopwords.py` (`nltk`) and `scripts/serve.py` (`segno`)
+Only `packages/data/scripts/stopwords.py` (`nltk`) and `packages/data/scripts/serve.py` (`segno`)
 need the venv.
 
 ## Pipeline stages
 
-Stages live in `pipeline/` with a numeric prefix that defines order:
+Stages live in `packages/data/pipeline/` with a numeric prefix that defines order:
 
 | file                  | stage                                              |
 | --------------------- | -------------------------------------------------- |
@@ -28,17 +28,17 @@ Stages live in `pipeline/` with a numeric prefix that defines order:
 | `06-meta.py`          | markdown folder stats → `data/eng/stats/metadata.json` |
 | `07-graph.py`         | link graph → `docs/graph*.json`                    |
 
-Utility scripts live in `scripts/` (`convert.py`, `stopwords.py`,
+Utility scripts live in `packages/data/scripts/` (`convert.py`, `stopwords.py`,
 `analysis.py`, `serve.py`) and are not part of the numbered chain.
 
 ## Adding a stage
 
-1. Create `pipeline/NN-name.py` with the next free number.
+1. Create `packages/data/pipeline/NN-name.py` with the next free number.
 2. Hyphenated filenames aren't importable — load them via
    `importlib.util.spec_from_file_location` (see `04-results.py`).
-3. Add a `.PHONY` target + recipe to the `Makefile`, wiring
+3. Add a `.PHONY` target + recipe to `packages/data/Makefile`, wiring
    prerequisites (e.g. `md: results`).
-4. Log through `libs/log.py` (`get_logger(__name__)`), not `print`.
+4. Log through `packages/data/libs/log.py` (`get_logger(__name__)`), not `print`.
 
 ## Conventions
 
@@ -54,7 +54,7 @@ Utility scripts live in `scripts/` (`convert.py`, `stopwords.py`,
   styles in `styles.css`; page logic in `2d.js`/`3d.js`; `index.html`
   is only a redirect. Arrow functions only.
 - Keep scripts stdlib-only unless a dependency is truly needed (add it
-  to `pyproject.toml` and install into `.venv`).
+  to `packages/data/pyproject.toml` and install into `.venv`).
 
 ## Testing
 
@@ -62,14 +62,14 @@ There is no test suite yet. Verify changes by running the relevant
 stage with a small limit, e.g.:
 
 ```bash
-python3 pipeline/05-md.py --limit 10 --workers 4
+cd packages/data && uv run python pipeline/05-md.py --limit 10 --workers 4
 node --check docs/2d.js docs/3d.js
-make -n md meta graph   # dry-run the Makefile chain
+make -C packages/data -n md meta graph   # dry-run the Makefile chain
 ```
 
 ## Pull requests
 
 - Keep commits focused; one stage/feature per PR.
 - Update `README.md` (pipeline list + usage) when adding targets.
-- `data/` outputs and `markdown/` are generated artifacts — don't
+- `packages/data/data/` outputs and `packages/data/markdown/` are generated artifacts — don't
   commit large regenerations unless intentional.

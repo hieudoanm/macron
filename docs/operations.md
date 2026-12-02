@@ -3,18 +3,27 @@
 ## Run the pipeline
 
 ```bash
+# from repo root (delegates to packages/data) or inside packages/data
 make words tokens frequency convert results md meta graph
 # or individually; every stage is resumable
-make serve   # local preview on :8765 (LAN URLs + QR)
+make serve   # serves packages/landing/out on :8765 (LAN URLs + QR)
 ```
 
-Python scripts also run directly, e.g.
-`python3 pipeline/05-md.py --limit 10` (needs `.venv` for `nltk`/`segno`).
+Requires `pnpm --filter @macron/landing build` before `make serve`
+(serve.py serves the built `out/`). Python scripts also run directly,
+e.g. `python3 pipeline/05-md.py --limit 10` (needs `.venv`/`uv sync` for
+`nltk`/`segno`).
 
 ## Checks
 
 ```bash
-node --check docs/2d.js docs/3d.js
+# Python (packages/data)
+uv run ruff check . && uv run ruff format --check . && uv run pytest
+
+# Frontend (packages/landing)
+pnpm --filter @macron/landing typecheck
+pnpm --filter @macron/landing lint
+pnpm --filter @macron/landing build
 ```
 
 ## WordsAPI rules
@@ -33,5 +42,5 @@ node --check docs/2d.js docs/3d.js
 - Markdown links only words in `data/eng/results/results.txt`; preserve
   punctuation inside definitions.
 - Don't commit `data/` artifacts or `markdown/` output unless asked.
-- `docs/` frontend: no build step, CDN libs only, arrow functions only,
-  `index.html` stays a redirect.
+- Branding changes: edit `assets/branding/svg/*` → `svg-to-png.sh` →
+  `sync-assets.sh`.

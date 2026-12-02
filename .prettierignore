@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.data/
+markdown/
+packages/data/data/
+packages/data/markdown/
+packages/landing/.next/
+packages/landing/out/
+packages/landing/public/graph*.json
+dist/
+coverage/
+target/
+*.tsbuildinfo

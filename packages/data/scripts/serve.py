@@ -1,4 +1,6 @@
-"""Serve docs/ on :8765, printing localhost / LAN / external URLs first.
+"""Serve the built landing site (packages/landing/out) on :8765.
+
+Run `make graph` then `pnpm --filter @macron/landing build` first.
 
 Run directly:
 
@@ -19,7 +21,7 @@ from log import get_logger
 log = get_logger(__name__)
 
 ROOT = Path(__file__).parent.parent
-DOCS = ROOT / "docs"
+DOCS = ROOT.parent / "landing" / "out"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 
 
@@ -79,7 +81,7 @@ def main() -> None:
     )
 
     lines = [
-        f"Serving macron docs on port {PORT}:",
+        f"Serving macron landing on port {PORT}:",
         f"  local:    http://localhost:{PORT}/",
         f"  lan:      {lan_url}",
         f"  external: http://{ext}:{PORT}/  (requires port forwarding)",

@@ -11,16 +11,18 @@
 - **FR-5** Query results words → `data/eng/results/` (first 1000 of
   `frequency_5000.csv` whose payload has `results`).
 - **FR-6** Render one markdown file per results word → `markdown/eng/`.
-- **FR-7** Build the link graph → `docs/graph.json` + `graph.min.json`;
-  2D (d3) and 3D (3d-force-graph) viewers.
+- **FR-7** Build the link graph → `packages/landing/public/graph.json` +
+  `graph.min.json`; 2D (d3) and 3D (3d-force-graph) viewers.
 - **FR-8** Every stage resumable: skip existing files/DB rows.
 
 ## Non-functional requirements
 
-- **NFR-1** Stdlib-only scripts; `nltk`/`segno` via `.venv`/`pyproject.toml`.
+- **NFR-1** Pipeline scripts stdlib-first; `nltk`/`segno` via the
+  `macron-data` uv project (`pyproject.toml`, dev group: `pytest`, `ruff`).
 - **NFR-2** WordsAPI calls need a browser `User-Agent` and
   `urllib.parse.quote(word, safe="")`.
-- **NFR-3** Frontend: `node --check docs/2d.js docs/3d.js` clean; arrow
-  functions only; no build step.
+- **NFR-3** Landing: `pnpm typecheck`/`lint`/`build` clean; static export
+  (`output: "export"`); CDN libs only for graph rendering.
 - **NFR-4** Don't commit `data/` artifacts or `markdown/` output unless
   asked.
+- **NFR-5** Python ≥3.12,<3.16; Node 26 (`.nvmrc`); pnpm 12.

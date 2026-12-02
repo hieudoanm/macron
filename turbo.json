@@ -1,0 +1,41 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**"],
+      "outputs": ["dist/**", "out/**", "docs/**", "build/**"]
+    },
+    "typecheck": {
+      "cache": true,
+      "dependsOn": ["^typecheck"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**"],
+      "outputs": []
+    },
+    "lint": {
+      "cache": true,
+      "dependsOn": ["^lint"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**"],
+      "outputs": []
+    },
+    "test": {
+      "cache": true,
+      "dependsOn": ["^test"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**"],
+      "outputs": []
+    },
+    "format": {
+      "cache": true,
+      "dependsOn": ["^format"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**"],
+      "outputs": []
+    },
+    "dev": {
+      "cache": true,
+      "dependsOn": ["^dev"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**"],
+      "outputs": []
+    }
+  }
+}

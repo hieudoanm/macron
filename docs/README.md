@@ -6,8 +6,8 @@ Delivery roadmap
 > This document is the product-strategy source. The normative implementation set
 > is [`00`–`12`](#normative-documents). Where this document and the numbered
 > documents disagree on implementation detail, the numbered documents govern.
-> Note: `docs/` is also the deployed GitHub Pages graph site — the numbered
-> `.md` files are served as raw documents alongside the HTML viewers.
+> `docs/` holds only these spec documents — the deployed site lives in
+> `packages/landing`.
 
 ## Normative documents
 
@@ -17,10 +17,10 @@ Delivery roadmap
 | 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                       |
 | 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                       |
 | 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Pipeline stages, data flow, graph site                       |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, pipeline stages, data flow               |
 | 05  | [`05-data-model.md`](05-data-model.md)                   | Data artifacts, frequency scores, graph JSON                 |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | Makefile targets, WordsAPI contract, site pages              |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | 2D/3D graph viewers, markdown output                         |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | Makefile targets, WordsAPI contract, site routes             |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Next.js graph viewers, markdown output                       |
 | 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                   |
 | 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                   |
 | 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                         |
@@ -31,21 +31,23 @@ Delivery roadmap
 
 ## 1. Product vision
 
-"Markdown + Neuron": a data pipeline that turns the WordsAPI word list
-into a linked markdown knowledge base plus an interactive word-relationship
-graph published to GitHub Pages — no build step, plain HTML/CSS/JS.
+"Markdown + Neuron": a pnpm + uv monorepo that turns the WordsAPI word list
+into a linked markdown knowledge base (`packages/data`) plus an interactive
+word-relationship graph site (`packages/landing`, Next.js static export)
+published to GitHub Pages.
 
 ## 2. Target users
 
-| Persona        | Primary need                        | Desired outcome                  |
-| -------------- | ----------------------------------- | -------------------------------- |
-| Visitor        | Explore word relationships          | 2D/3D graph + per-word markdown  |
-| Researcher     | Word frequency/relationship data    | `data/` artifacts + `markdown/`  |
+| Persona        | Primary need                        | Desired outcome                    |
+| -------------- | ----------------------------------- | ---------------------------------- |
+| Visitor        | Explore word relationships          | `/macron/2d/` + `/macron/3d/` graph |
+| Researcher     | Word frequency/relationship data    | `packages/data/data/` + `markdown/` |
+| Developer      | Reproduce or extend the pipeline    | `packages/data` stages + tests     |
 
 ## 3. Scope and priorities
 
-- **P0** — Resumable `pipeline/` stages 01–07 (words → tokens →
-  frequency → results → md → meta → graph); `docs/` Pages site.
+- **P0** — Resumable `packages/data/pipeline/` stages 01–07 (words → tokens →
+  frequency → results → md → meta → graph); `packages/landing` 2D/3D viewers.
 - **P1** — Multi-language expansion (`data/<lang>/`, `markdown/<lang>/`).
 
 ## 4. Functional requirements
@@ -56,34 +58,40 @@ See [`01-requirements.md`](01-requirements.md).
 
 ### Journey A — Browse the graph
 
-1. Open the Pages site → `index.html` redirects to `2d.html`.
-2. Explore the word graph; click through to related words.
+1. Open `hieudoanm.github.io/macron/` → redirects to `/2d/`.
+2. Explore the word graph; switch to the 3D view at `/3d/`.
 
 ### Journey B — Run the pipeline
 
-1. `make words tokens frequency results md meta graph` → regenerated
-   `data/`, `markdown/`, `docs/graph*.json`.
+1. `make words tokens frequency results md meta graph` in `packages/data`
+   (or via the root `Makefile`) → regenerated `data/`, `markdown/`,
+   `packages/landing/public/graph*.json`.
+2. `pnpm --filter @macron/landing build` → static `out/` deployed to Pages.
 
 ## 6. Application surface
 
-| Surface              | Purpose                                   |
-| -------------------- | ----------------------------------------- |
-| `pipeline/`          | Numbered stages 01–07 (resumable)         |
-| `scripts/`           | convert/stopwords/analysis/serve utilities|
-| `libs/log.py`        | Shared logging helper                     |
-| `data/eng/`          | Generated per-stage artifacts             |
-| `markdown/eng/`      | One `.md` per results word                |
-| `docs/`              | Pages site + these spec docs              |
-| `Makefile`           | Stage orchestration                       |
+| Surface                    | Purpose                                          |
+| -------------------------- | ------------------------------------------------ |
+| `packages/data/pipeline/`  | Numbered stages 01–07 (resumable)                |
+| `packages/data/scripts/`   | convert/stopwords/analysis/serve utilities       |
+| `packages/data/libs/`      | `log.py` shared logging helper                   |
+| `packages/data/data/eng/`  | Generated per-stage artifacts                    |
+| `packages/data/markdown/`  | One `.md` per results word                       |
+| `packages/data/tests/`     | pytest suite                                     |
+| `packages/landing/`        | Next.js static-export site → Pages at `/macron`  |
+| `assets/`                  | Branding SVG sources + png sync pipeline         |
+| `docs/`                    | These spec documents                             |
 
 ## 7. Technical architecture
 
-See [`04-architecture.md`](04-architecture.md).
+See [`04-architecture.md`](04-architecture.md) and
+[`architecture.md`](architecture.md).
 
 ## 8. Current implementation status
 
-All seven pipeline stages implemented and resumable; graph site deployed
-to GitHub Pages; English (`eng`) dataset generated.
+All seven pipeline stages implemented and resumable; `packages/landing`
+serves the 2D (d3) and 3D (3d-force-graph) viewers; English (`eng`) dataset
+generated; `graph*.json` written into `packages/landing/public/`.
 
 ## 9. Non-functional requirements
 
@@ -107,4 +115,4 @@ See [`CONTRIBUTING.md`](../CONTRIBUTING.md) and [`AGENTS.md`](../AGENTS.md).
 
 ## 14. License
 
-See [LICENSE](../LICENSE).
+See [LICENSE](../LICENSE) (MIT).
