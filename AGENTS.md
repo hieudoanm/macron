@@ -2,13 +2,13 @@
 
 Guidance for AI agents working in this repository.
 
-## What this is
+## Overview
 
 Macron ("Markdown + Neuron") is a data pipeline that turns the WordsAPI
 word list into a linked markdown knowledge base and an interactive
 word-relationship graph published via GitHub Pages from `docs/`.
 
-## Repository layout
+## Structure
 
 | Path                    | Contents                                                              |
 | ----------------------- | --------------------------------------------------------------------- |
@@ -60,3 +60,8 @@ make convert / results / md / meta / graph / analysis / serve
   `data/eng/stopwords/` holds the NLTK-derived list (`scripts/stopwords.py`).
 - The graph JSON is a top-N subgraph; the viewers fit it to the
   viewport behind a loading screen and cycle colors on an interval.
+
+## Validation
+
+`node --check docs/2d.js docs/3d.js` for frontend changes; pipeline stages must
+stay resumable (re-run skips existing outputs).
