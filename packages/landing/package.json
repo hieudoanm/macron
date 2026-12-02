@@ -15,11 +15,15 @@
     "start": "next start"
   },
   "dependencies": {
+    "daisyui": "5.8.3",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/turbopack": "4.3.5",
     "@types/d3": "^7.4.3",
     "@types/d3-drag": "^3.0.7",
     "@types/node": "26.6.11",
@@ -29,6 +33,7 @@
     "eslint-config-next": "16.4.6",
     "kill-port": "2.0.1",
     "rimraf": "6.1.4",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }
 }

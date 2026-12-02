@@ -6,16 +6,17 @@ Guidance for AI agents working in this repository.
 
 Macron ("Markdown + Neuron") is a pnpm + uv monorepo: a data pipeline that
 turns the WordsAPI word list into a linked markdown knowledge base, plus an
-interactive word-relationship graph published via GitHub Pages from `docs/`.
+interactive word-relationship graph published via GitHub Pages from
+`packages/landing`.
 
 ## Structure
 
 | Path                  | Contents                                                              |
 | --------------------- | --------------------------------------------------------------------- |
 | `packages/data/`      | The pipeline: `pipeline/` stages `01`–`07`, `scripts/`, `libs/log.py`, `data/eng/` outputs, `markdown/eng/` pages, `tests/` — a `uv` project (`pyproject.toml`, `Makefile`) |
-| `packages/landing/`   | Next.js static-export site → GitHub Pages (`/macron`): `2d`/`3d` graph viewers, `public/` holds `graph*.json` + synced branding |
+| `packages/landing/`   | Next.js static-export site → GitHub Pages (`/macron`): molecule-based home page + `2d`/`3d` graph viewers under `(graph)/`, `public/` holds `graph*.json` + synced branding |
 | `assets/`             | Branding pipeline: `branding/svg` sources → `svg-to-png.sh`/`sync-assets.sh` → `packages/landing/public/` |
-| `docs/`               | Product spec set (`00`–`12` + `architecture.md`/`operations.md`) |
+| `docs/`               | Product spec set (`00`–`12` + `README.md`) |
 | `Makefile`            | Root orchestrator — pipeline targets `cd` into `packages/data` |
 | `package.json`        | pnpm workspace root (`@macron/workspace`), husky + lint-staged         |
 
@@ -41,7 +42,16 @@ Pipeline targets (run inside `packages/data`): `words`, `tokens`,
 
 - Python scripts also run directly, e.g.
   `cd packages/data && uv run python pipeline/05-md.py --limit 10`.
-- Frontend check: `node --check docs/2d.js docs/3d.js`.
+- Landing frontend: Next.js static export — `pnpm --filter @macron/landing
+  typecheck && pnpm --filter @macron/landing lint && pnpm --filter
+  @macron/landing build`. Tailwind v4 + DaisyUI (`macron`/`macron-dark`
+  themes); shared molecules in `src/components/molecules/` are
+  byte-identical across `hieudoanm/*/packages/landing` repos (only
+  `ThemeToggle` theme names differ). Graph routes live in the `(graph)`
+  route group with their own `graph.css` so they stay fullscreen without
+  the site `Navbar`/`Footer`. Graph libs (d3, 3d-force-graph) load from
+  CDN at runtime via `useScript` — never bundle them. `07-graph.py` writes
+  `graph*.json` into `packages/landing/public/`.
 
 ## Conventions
 
@@ -59,10 +69,10 @@ Pipeline targets (run inside `packages/data`): `words`, `tokens`,
 - Markdown generation links only words present in
   `packages/data/data/eng/results/results.txt`; punctuation inside
   definitions must be preserved by the tokenizer.
-- `docs/` frontend: no build step, no frameworks — plain HTML/CSS/JS,
-  CDN libs only (d3, 3d-force-graph). Arrow functions only. `index.html`
-  stays a redirect page. `07-graph.py` writes `graph*.json` into
-  `packages/landing/public/` for the future landing app.
+- Landing (`packages/landing`): `output: "export"` static site, no server
+  features; `basePath`/`assetPrefix` are `/macron` in production — use
+  `src/lib/paths.ts` (`BASE_PATH`, `GRAPH_MIN_URL`) for asset URLs.
+  `index`/`/` redirects to `/2d`.
 - Don't commit `packages/data/data/` artifacts or `packages/data/markdown/`
   output unless asked.
 - JS conventions match sibling repos: pnpm + Turborepo, Prettier via
@@ -85,6 +95,7 @@ Pipeline targets (run inside `packages/data`): `words`, `tokens`,
 
 ## Validation
 
-`node --check docs/2d.js docs/3d.js` for frontend changes; pipeline stages
-must stay resumable (re-run skips existing outputs). `pnpm install` hooks
-(husky) must keep working — `prepare` runs `husky || true`.
+`pnpm --filter @macron/landing typecheck`/`lint`/`build` for frontend
+changes; pipeline stages must stay resumable (re-run skips existing
+outputs). `pnpm install` hooks (husky) must keep working — `prepare` runs
+`husky || true`.
