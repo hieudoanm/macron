@@ -26,7 +26,7 @@ Stages live in `packages/data/pipeline/` with a numeric prefix that defines orde
 | `04-results.py`       | top-N words with API `results` → `data/eng/results/` |
 | `05-md.py`            | render `markdown/eng/*.md` from results words      |
 | `06-meta.py`          | markdown folder stats → `data/eng/stats/metadata.json` |
-| `07-graph.py`         | link graph → `docs/graph*.json`                    |
+| `07-graph.py`         | link graph → `packages/landing/public/graph*.json` |
 
 Utility scripts live in `packages/data/scripts/` (`convert.py`, `stopwords.py`,
 `analysis.py`, `serve.py`) and are not part of the numbered chain.
@@ -50,20 +50,20 @@ Utility scripts live in `packages/data/scripts/` (`convert.py`, `stopwords.py`,
 - **Markdown links** are inline `[word](word.md)` and must be validated
   against `data/eng/results/results.txt` — never emit links to words that won't
   have a file.
-- **Frontend** (`docs/`): plain HTML/CSS/JS, no build step. Shared
-  styles in `styles.css`; page logic in `2d.js`/`3d.js`; `index.html`
-  is only a redirect. Arrow functions only.
+- **Frontend** (`packages/landing`, `@macron/landing`): Next.js 16
+  static export. `/` redirects to `/2d`; the viewers are client
+  components in `src/components/Graph2D.tsx` / `Graph3D.tsx` that load
+  d3 / 3d-force-graph from CDN scripts (`src/lib/useScript.ts`) and
+  fetch `graph.min.json` from `public/`. Static assets go through
+  `src/lib/paths.ts` so `BASE_PATH=/macron` works on GitHub Pages.
 - Keep scripts stdlib-only unless a dependency is truly needed (add it
   to `packages/data/pyproject.toml` and install into `.venv`).
 
 ## Testing
 
-There is no test suite yet. Verify changes by running the relevant
-stage with a small limit, e.g.:
-
 ```bash
 cd packages/data && uv run python pipeline/05-md.py --limit 10 --workers 4
-node --check docs/2d.js docs/3d.js
+pnpm --filter @macron/landing typecheck && pnpm --filter @macron/landing lint
 make -C packages/data -n md meta graph   # dry-run the Makefile chain
 ```
 

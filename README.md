@@ -6,7 +6,8 @@ Topics: `python`, `data-pipeline`, `knowledge-graph`, `wordsapi`, `markdown`, `v
 
 Generate a markdown knowledge base of English words from the
 [WordsAPI](https://www.wordsapi.com/), link them together, and visualize the
-result as an interactive graph published to GitHub Pages from `docs/`.
+result as an interactive graph published to GitHub Pages from
+`packages/landing`.
 
 ## Table of Contents
 
@@ -21,7 +22,7 @@ result as an interactive graph published to GitHub Pages from `docs/`.
 ## Pipeline
 
 ```txt
-WordsAPI ──► packages/data/data/eng/words/ ──► tokens/ ──► frequency/ ──► results/ ──► packages/data/markdown/eng/*.md ──► docs/
+WordsAPI ──► packages/data/data/eng/words/ ──► tokens/ ──► frequency/ ──► results/ ──► packages/data/markdown/eng/*.md ──► packages/landing/
  (words)       (all words)                     (single words) (zipf scores) (with results)    (one file/word)              (graph site)
 ```
 
@@ -54,10 +55,12 @@ recipes.
 7. **`packages/data/pipeline/06-meta.py`** reports `markdown/eng/` folder stats →
    `data/eng/stats/metadata.json`.
 8. **`packages/data/pipeline/07-graph.py`** scans `markdown/eng/` for links and writes
-   `docs/graph.json` (readable) and `docs/graph.min.json` (compact).
-9. **`docs/3d.html`** renders the graph with 3d-force-graph
-   (three.js/WebGL); `docs/2d.html` has the 2D d3-force variant.
-   `docs/index.html` redirects to the 2D view. Both fit the whole
+   `packages/landing/public/graph.json` (readable) and
+   `packages/landing/public/graph.min.json` (compact).
+9. **`packages/landing`** (`@macron/landing`, Next.js 16 static export):
+   `/` redirects to `/2d`; `/2d` renders the graph with d3-force
+   (SVG), `/3d` renders it with 3d-force-graph
+   (three.js/WebGL). Both fit the whole
    graph to the viewport after a loading screen and cycle node/link
    colors every few seconds.
 
@@ -119,8 +122,9 @@ Rows with empty values are words the API has no frequency data for;
 
 ## Deploy
 
-`docs/` is set up for GitHub Pages: push `master`, then in
-**Settings → Pages** choose *Deploy from a branch* → `master` → `/docs`.
+`packages/landing` is set up for GitHub Pages via the **Pages artifact** in
+`.github/workflows/ci.yaml`: push `master` and CI publishes `out/` to
+`https://hieudoanm.github.io/macron` (base path `/macron`).
 
 ## Notes
 
