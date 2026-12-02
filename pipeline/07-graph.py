@@ -72,7 +72,9 @@ def minify(graph: dict) -> dict:
     """Compact representation: nodes/links as tuples instead of objects."""
     return {
         "nodes": [[n["id"], n["file"]] for n in graph["nodes"]],
-        "links": [[l["source"], l["target"], l["weight"]] for l in graph["links"]],
+        "links": [
+            [link["source"], link["target"], link["weight"]] for link in graph["links"]
+        ],
     }
 
 

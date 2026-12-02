@@ -134,7 +134,9 @@ def main() -> None:
                 batch.clear()
             if fetched % 1000 == 0:
                 nxt = pending[fetched] if fetched < len(pending) else "-"
-                log.info("progress: %d/%d fetched, next: %r", fetched, len(pending), nxt)
+                log.info(
+                    "progress: %d/%d fetched, next: %r", fetched, len(pending), nxt
+                )
     if batch:
         conn.executemany("INSERT OR REPLACE INTO frequency VALUES (?, ?, ?, ?)", batch)
         conn.commit()

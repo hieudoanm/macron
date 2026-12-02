@@ -53,7 +53,12 @@ def main() -> None:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
 
-    log.info("%s: %d files, %s total", MD_DIR, meta["file_count"], human_size(meta["total_bytes"]))
+    log.info(
+        "%s: %d files, %s total",
+        MD_DIR,
+        meta["file_count"],
+        human_size(meta["total_bytes"]),
+    )
     log.info(
         "size: min %s, max %s, mean %s",
         human_size(meta["min_bytes"]),

@@ -48,9 +48,7 @@ def fetch_word(word: str):
 
 def fetch_frequency(word: str):
     """GET frequency details for a single word."""
-    url = (
-        f"{BASE_URL}{urllib.parse.quote(word, safe='')}/frequency?{AUTH_PARAMS}"
-    )
+    url = f"{BASE_URL}{urllib.parse.quote(word, safe='')}/frequency?{AUTH_PARAMS}"
     return _get_json(url)
 
 

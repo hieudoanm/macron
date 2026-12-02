@@ -62,7 +62,9 @@ def check_word(word: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", type=int, default=1000, help="words with results to collect")
+    parser.add_argument(
+        "--target", type=int, default=1000, help="words with results to collect"
+    )
     parser.add_argument("--workers", type=int, default=8, help="parallel requests")
     parser.add_argument("--limit", type=int, default=None, help="max words to scan")
     args = parser.parse_args()
@@ -72,8 +74,7 @@ def main() -> None:
         words = words[: args.limit]
 
     log.info(
-        "scanning up to %d words for %d with results from %s "
-        "with %d workers",
+        "scanning up to %d words for %d with results from %s " "with %d workers",
         len(words),
         args.target,
         CSV_FILE.name,

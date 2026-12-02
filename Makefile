@@ -1,4 +1,4 @@
-.PHONY: words tokens frequency frequency-reverse convert results md meta graph analysis serve
+.PHONY: words tokens frequency frequency-reverse convert results md meta graph analysis serve push amend-push
 
 PYTHON := $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
@@ -48,6 +48,10 @@ analysis: tokens
 	python3 scripts/analysis.py
 
 push:
+	git push
+
+# Amend the last commit and force-push — use with care on shared branches.
+amend-push:
 	git add -A
 	git commit --amend --no-edit
 	git push -f

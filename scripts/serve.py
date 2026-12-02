@@ -64,7 +64,11 @@ def main() -> None:
     lan_url = f"http://{ip}:{PORT}/"
 
     qr = make_qr(lan_url)
-    qr_line = "QR (LAN): scannable below" if qr is not None else "QR: skipped (segno not installed)"
+    qr_line = (
+        "QR (LAN): scannable below"
+        if qr is not None
+        else "QR: skipped (segno not installed)"
+    )
 
     lines = [
         f"Serving macron docs on port {PORT}:",

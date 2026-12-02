@@ -39,9 +39,7 @@ def main() -> None:
     )
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text(
-        json.dumps(dict(ordered), ensure_ascii=False, indent=2) + "\n"
-    )
+    OUT_FILE.write_text(json.dumps(dict(ordered), ensure_ascii=False, indent=2) + "\n")
 
     log.info("%d tokens across %d distinct first characters", len(words), len(counts))
     for ch, n in ordered:
