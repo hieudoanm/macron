@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import type { FC, ReactNode } from 'react';
+import { BASE_PATH } from '@/lib/paths';
 import './globals.css';
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('macron-theme');if(!t){t='macron-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
@@ -39,8 +40,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: `${BASE_PATH}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE_PATH}/favicon.svg`, type: 'image/svg+xml' },
     ],
   },
 };
