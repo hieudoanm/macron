@@ -2,13 +2,13 @@
 
 @plugin 'daisyui' {
   themes:
-    macron --default,
-    macron-dark;
+    macron-dark --default,
+    macron-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'macron';
-  default: true;
+  name: 'macron-light';
+  default: false;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: oklch(100% 0 0);
@@ -43,15 +43,15 @@
 
 @plugin 'daisyui/theme' {
   name: 'macron-dark';
-  default: false;
-  prefersdark: false;
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #0f1115;
-  --color-base-200: #161a22;
-  --color-base-300: #232a38;
-  --color-base-content: #e6e9f0;
-  --color-neutral: oklch(14% 0.02 260);
-  --color-neutral-content: oklch(92% 0.01 250);
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-primary: #60a5fa;
   --color-primary-content: #0f1115;
   --color-secondary: #3b82f6;
@@ -78,7 +78,7 @@
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
 [data-theme='macron-dark'] .theme-icon-moon,
-[data-theme='macron'] .theme-icon-sun {
+[data-theme='macron-light'] .theme-icon-sun {
   display: none;
 }
 

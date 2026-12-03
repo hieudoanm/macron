@@ -3,7 +3,7 @@ import { Inter } from 'next/font/google';
 import type { FC, ReactNode } from 'react';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('macron-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'macron-dark':'macron';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('macron-theme');if(!t){t='macron-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -73,7 +73,7 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang="en"
-    data-theme="macron"
+    data-theme="macron-dark"
     suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
     <body className="m-0 leading-relaxed">
