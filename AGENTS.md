@@ -11,14 +11,14 @@ interactive word-relationship graph published via GitHub Pages from
 
 ## Structure
 
-| Path                  | Contents                                                              |
-| --------------------- | --------------------------------------------------------------------- |
-| `packages/data/`      | The pipeline: `pipeline/` stages `01`–`07`, `scripts/`, `libs/log.py`, `data/eng/` outputs, `markdown/eng/` pages, `tests/` — a `uv` project (`pyproject.toml`, `Makefile`) |
-| `packages/landing/`   | Next.js static-export site → GitHub Pages (`/macron`): molecule-based home page + `2d`/`3d` graph viewers under `(graph)/`, `public/` holds `graph*.json` + synced branding |
-| `assets/`             | Branding pipeline: `branding/svg` sources → `svg-to-png.sh`/`sync-assets.sh` → `packages/landing/public/` |
-| `docs/`               | Product spec set (`00`–`12` + `README.md`) |
-| `Makefile`            | Root orchestrator — pipeline targets `cd` into `packages/data` |
-| `package.json`        | pnpm workspace root (`@macron/workspace`), husky + lint-staged         |
+| Path                | Contents                                                                                                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/data/`    | The pipeline: `pipeline/` stages `01`–`07`, `scripts/`, `libs/log.py`, `data/eng/` outputs, `markdown/eng/` pages, `tests/` — a `uv` project (`pyproject.toml`, `Makefile`) |
+| `packages/landing/` | Next.js static-export site → GitHub Pages (`/macron`): molecule-based home page + `2d`/`3d` graph viewers under `(graph)/`, `public/` holds `graph*.json` + synced branding |
+| `assets/`           | Branding pipeline: `branding/svg` sources → `svg-to-png.sh`/`sync-assets.sh` → `packages/landing/public/`                                                                   |
+| `docs/`             | Product spec set (`00`–`12` + `README.md`)                                                                                                                                  |
+| `Makefile`          | Root orchestrator — pipeline targets `cd` into `packages/data`                                                                                                              |
+| `package.json`      | pnpm workspace root (`@macron/workspace`), husky + lint-staged                                                                                                              |
 
 ## Commands
 
@@ -43,8 +43,8 @@ Pipeline targets (run inside `packages/data`): `words`, `tokens`,
 - Python scripts also run directly, e.g.
   `cd packages/data && uv run python pipeline/05-md.py --limit 10`.
 - Landing frontend: Next.js static export — `pnpm --filter @macron/landing
-  typecheck && pnpm --filter @macron/landing lint && pnpm --filter
-  @macron/landing build`. Tailwind v4 + DaisyUI (`macron`/`macron-dark`
+typecheck && pnpm --filter @macron/landing lint && pnpm --filter
+@macron/landing build`. Tailwind v4 + DaisyUI (`macron-light`/`macron-dark`
   themes); shared molecules in `src/components/molecules/` are
   byte-identical across `hieudoanm/*/packages/landing` repos (only
   `ThemeToggle` theme names differ). Graph routes live in the `(graph)`

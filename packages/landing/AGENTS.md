@@ -32,8 +32,8 @@ pnpm run typecheck
   rendering.
 - `basePath` is `/macron` in production — raw `<img src>`/`fetch` URLs must use
   `src/lib/paths.ts`.
-- Theme `macron`/`macron-dark` on `<html>` via `data-theme`; keep the init
-  script and toggle storage key in sync.
+- Themes `macron-light`/`macron-dark` (dark default) on `<html>` via
+  `data-theme`; keep the init script and toggle storage key in sync.
 - Do not edit `public/graph*.json` — regenerate via `make graph` in
   `packages/data`.
 
