@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
   <rect width="420" height="420" rx="96" fill="#6FA8F5"/>
-  <g stroke="#E6E8ED" stroke-width="7" fill="none">
+  <g stroke="#181A20" stroke-width="7" fill="none">
     <line x1="210" y1="60" x2="340" y2="135"/>
     <line x1="340" y1="135" x2="340" y2="285"/>
     <line x1="340" y1="285" x2="210" y2="360"/>
@@ -11,7 +11,7 @@
     <line x1="80" y1="135" x2="340" y2="285"/>
     <line x1="340" y1="135" x2="80" y2="285"/>
   </g>
-  <g fill="#E6E8ED">
+  <g fill="#181A20">
     <circle cx="210" cy="60" r="15"/>
     <circle cx="340" cy="135" r="15"/>
     <circle cx="340" cy="285" r="15"/>
@@ -19,5 +19,5 @@
     <circle cx="80" cy="285" r="15"/>
     <circle cx="80" cy="135" r="15"/>
   </g>
-  <circle cx="210" cy="210" r="12" fill="#E6E8ED"/>
+  <circle cx="210" cy="210" r="12" fill="#181A20"/>
 </svg>
