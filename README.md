@@ -1,6 +1,6 @@
 # Macron = Markdown + Neuron
 
-[![CI](https://github.com/hieudoanm/macron/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/macron/actions/workflows/ci.yaml)
+[![CI](https://github.com/hieudoanm/macron/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/macron/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `python`, `data-pipeline`, `knowledge-graph`, `wordsapi`, `markdown`, `visualization`
 
@@ -145,3 +145,7 @@ Utilities live in `packages/data/scripts/`, shared logging in
 `packages/data/libs/log.py`, and `packages/data/Makefile` is the source of
 truth for orchestration (the root `Makefile` mirrors its targets). See [`CONTRIBUTING.md`](CONTRIBUTING.md) and
 [`AGENTS.md`](AGENTS.md) for conventions and gotchas.
+
+## License
+
+[MIT](LICENSE)
